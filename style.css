@@ -1,0 +1,457 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Georgia", serif;
+  background: linear-gradient(135deg, #fff0f5, #ffe0ed, #fce4ec);
+  color: #713b58;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.hearts {
+  position: fixed;
+  top: 15px;
+  left: 0;
+  width: 100%;
+  color: #e88ab2;
+  font-size: 25px;
+  opacity: 0.5;
+  pointer-events: none;
+  animation: float 5s ease-in-out infinite;
+  z-index: 5;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(15px); }
+}
+
+section {
+  padding: 85px 20px;
+}
+
+.welcome {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.small-heading {
+  color: #c36b94;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(38px, 7vw, 70px);
+  line-height: 1.2;
+  color: #9d5277;
+  margin-bottom: 20px;
+}
+
+h1 span {
+  color: #e17ba7;
+}
+
+h2 {
+  font-size: clamp(28px, 5vw, 42px);
+  color: #a9577d;
+  margin-bottom: 18px;
+}
+
+.intro, .gallery-intro {
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 550px;
+  margin: 0 auto 28px;
+}
+
+.main-button {
+  display: inline-block;
+  border: none;
+  border-radius: 30px;
+  background: #d96f9c;
+  color: white;
+  padding: 14px 28px;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 7px 18px #d96f9c55;
+  transition: 0.3s;
+}
+
+.main-button:hover {
+  background: #bd5685;
+  transform: translateY(-3px);
+}
+
+.letter-section {
+  background: #fff8fb;
+}
+
+.envelope {
+  position: relative;
+  width: 230px;
+  height: 145px;
+  background: #f3a6c4;
+  margin: 45px auto 25px;
+  border-radius: 8px;
+  transition: 0.6s;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e989b0;
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+  z-index: 2;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: #d875a0;
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+  transform-origin: top;
+  transition: 0.6s;
+  z-index: 3;
+}
+
+.envelope-letter {
+  position: absolute;
+  background: white;
+  border-radius: 5px;
+  padding: 15px 8px;
+  width: 85%;
+  left: 7.5%;
+  top: 12px;
+  transition: 0.6s;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .envelope-letter {
+  transform: translateY(-65px);
+}
+
+.letter-message {
+  display: none;
+  max-width: 450px;
+  margin: 30px auto 0;
+  font-size: 18px;
+  line-height: 1.8;
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+}
+
+.gallery-section {
+  background: #fff0f5;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 40px auto 0;
+}
+
+.photo-card {
+  background: white;
+  padding: 12px 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px #9e587222;
+  transform: rotate(-2deg);
+  transition: 0.3s;
+}
+
+.photo-card:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.photo-card:hover {
+  transform: rotate(0deg) translateY(-8px);
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 5px;
+  background: #fce4ec;
+}
+
+.photo-card p {
+  margin-top: 15px;
+  font-size: 17px;
+}
+
+.music-section {
+  background: #fff8fb;
+}
+
+.music-section p {
+  margin: 15px 0 25px;
+}
+
+footer {
+  padding: 30px 15px;
+  color: #a9577d;
+}
+
+@media (max-width: 600px) {
+  section {
+    padding: 65px 16px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .photo-card img {
+    height: 180px;
+  }
+}
+/* Floating Birthday Music Button */
+.music-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff8fab, #fb6f92);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 105, 150, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.music-button:hover {
+    transform: scale(1.08);
+}
+
+/* Birthday Cake Section */
+.cake-section {
+    text-align: center;
+    padding: 70px 20px;
+    background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+    border-radius: 25px;
+    margin: 35px auto;
+    max-width: 900px;
+    overflow: hidden;
+}
+
+.cake-section h1 {
+    color: #e75480;
+    font-size: 32px;
+}
+
+.cake-message {
+    color: #a64d79;
+    margin: 15px 0 45px;
+}
+
+.cake {
+    position: relative;
+    width: 220px;
+    height: 190px;
+    margin: 0 auto 35px;
+}
+
+.cake-bottom,
+.cake-middle,
+.cake-top {
+    position: absolute;
+    left: 0;
+    width: 220px;
+    border-radius: 15px 15px 12px 12px;
+    box-shadow: 0 5px 10px rgba(150, 60, 90, 0.15);
+}
+
+.cake-bottom {
+    bottom: 0;
+    height: 75px;
+    background: #f48fb1;
+}
+
+.cake-middle {
+    bottom: 65px;
+    height: 60px;
+    background: #ffb6c9;
+}
+
+.cake-top {
+    bottom: 115px;
+    height: 30px;
+    background: #fff0f5;
+    border-radius: 50% 50% 10px 10px;
+}
+
+.candles {
+    position: absolute;
+    top: -35px;
+    left: 45px;
+    width: 130px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 2;
+}
+
+.candle {
+    width: 12px;
+    height: 42px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fff 0px,
+        #fff 5px,
+        #ff69a5 5px,
+        #ff69a5 10px
+    );
+    position: relative;
+}
+
+.flame {
+    position: absolute;
+    width: 15px;
+    height: 22px;
+    background: #ffb347;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    top: -24px;
+    left: -2px;
+    box-shadow: 0 0 15px #ffcc66;
+    animation: flicker 0.6s infinite alternate;
+}
+
+@keyframes flicker {
+    from {
+        transform: rotate(-45deg) scale(1);
+    }
+    to {
+        transform: rotate(-45deg) scale(1.15);
+    }
+}
+
+.blow-button {
+    background: #f06292;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #f8bbd0;
+}
+
+.wish-message {
+    color: #d63384;
+    font-size: 18px;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .cake-section h1 {
+        font-size: 25px;
+    }
+}
+
+/* Final Birthday Love Letter */
+.final-letter {
+    padding: 70px 20px;
+    margin: 40px auto;
+    text-align: center;
+    background: linear-gradient(135deg, #ffe4ec, #fff0f5, #ffd6e5);
+    border-radius: 25px;
+    max-width: 950px;
+}
+
+.letter-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 40px 30px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(255, 105, 150, 0.2);
+}
+
+.big-heart {
+    font-size: 65px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.letter-card h1 {
+    color: #e75480;
+    margin-bottom: 25px;
+}
+
+.letter-card h2 {
+    color: #d63384;
+    margin: 20px 0;
+}
+
+.letter-card p {
+    color: #874c68;
+    font-size: 17px;
+    line-height: 1.9;
+    margin: 18px 0;
+}
+
+.letter-card .ending {
+    margin-top: 35px;
+}
+
+.letter-card h3 {
+    color: #e75480;
+    font-size: 22px;
+    margin-top: 25px;
+}
+
+.hearts {
+    font-size: 27px;
+    margin-top: 25px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@media (max-width: 600px) {
+    .letter-card {
+        padding: 30px 18px;
+    }
+
+    .letter-card h1 {
+        font-size: 25px;
+    }
+
+    .letter-card p {
+        font-size: 15px;
+    }
+}
